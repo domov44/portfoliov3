@@ -5,7 +5,7 @@ dotenv.config({ path: './cypress.env' });
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'https://develop.dive6x6x6bd4r.amplifyapp.com',
+    baseUrl: 'https://develop.ronanscotet.com',
     env: {
       name: process.env.NAME,
       surname: process.env.SURNAME,
