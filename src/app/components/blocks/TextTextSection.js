@@ -14,7 +14,7 @@ const TextTextSection = ({ left, right }) => {
                 </div>
                 <div className={styles.content_wrapper}>
                     <div className={`flex directionColumn spacing_sm txt_group ${styles.text_wrapper}`} dangerouslySetInnerHTML={{ __html: right.text }} />
-                    <Button className={"step-1"} variant={"primary"} href={right.button.sourceUrl} target={"_blank"}>
+                    <Button className={"step-1"} variant={"primary"} href={right.button.url} target={"_blank"}>
                         {right.button.title}
                     </Button>
                 </div>
