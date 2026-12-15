@@ -38,6 +38,8 @@ const Button = ({ children, onClick, className, width, href, transition = false,
   }, []);
 
   const openInNewTab = target === '_blank';
+  const isInternalLink = href?.startsWith('/') && target !== '_blank';
+  const effectiveTransition = transition || isInternalLink;
   const Component = href && !openInNewTab ? Link : href ? 'a' : 'button';
 
   return (
@@ -45,8 +47,8 @@ const Button = ({ children, onClick, className, width, href, transition = false,
       {...(href && { href, target })}
       {...(target === '_blank' && { rel: 'noopener noreferrer' })}
       className={`${styles.button} ${styles[variant]} ${width === "fit-content" ? styles.fitContent : width === "full-width" ? styles.fullWidth : ""} ${className}`}
-      onMouseDown={transition ? (event) => event.preventDefault() : undefined}
-      onClick={href && transition ? (event) => handleTransition(href, event) : onClick}
+      onMouseDown={effectiveTransition ? (event) => event.preventDefault() : undefined}
+      onClick={href && effectiveTransition ? (event) => handleTransition(href, event) : onClick}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
