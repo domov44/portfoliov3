@@ -209,7 +209,7 @@ const HomeHero = ({ images, centerText, rightUrl, heading, leftUrl }) => {
                     </ul>
                 </div>
                 <Stack overflow={"hidden"} justify={"end"} width={"100%"}>
-                    <h1 ref={titleRef} data_cy="name-surname" className={styles.hero_heading +  " hidden"}>
+                    <h1 ref={titleRef} data-cy="name-surname" className={styles.hero_heading +  " hidden"}>
                         {titleText.split('').map((letter, index) => (
                             <span
                                 key={index}
