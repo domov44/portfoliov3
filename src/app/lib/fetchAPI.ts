@@ -1,6 +1,14 @@
 const API_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL;
+const WORDPRESS_REVALIDATE_SECONDS = 60;
 
-export async function fetchAPI(query = "", { variables }: Record<string, any> = {}) {
+export async function fetchAPI(
+    query = "",
+    {
+        variables,
+        revalidate = WORDPRESS_REVALIDATE_SECONDS,
+        tags = [],
+    }: Record<string, any> = {}
+) {
     const headers = { "Content-Type": "application/json" };
 
     if (process.env.WORDPRESS_AUTH_REFRESH_TOKEN) {
@@ -12,6 +20,7 @@ export async function fetchAPI(query = "", { variables }: Record<string, any> = 
     const res = await fetch(API_URL, {
         headers,
         method: "POST",
+        next: { revalidate, tags },
         body: JSON.stringify({
             query,
             variables,
