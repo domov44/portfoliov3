@@ -26,9 +26,31 @@ export default function TransitionProvider({ children }: React.PropsWithChildren
     const transitionElement = document.querySelector('.transition');
 
     gsap.killTweensOf([mainElement, overlayElement, transitionElement]);
-    gsap.set(mainElement, { clearProps: 'transform' });
-    gsap.set(overlayElement, { opacity: 0, visibility: 'hidden' });
-    gsap.set(transitionElement, { display: 'none', y: '200%' });
+    gsap.set(mainElement, { y: '0px' });
+
+    if (transitionElement) {
+      gsap.timeline({
+        onComplete: () => {
+          gsap.set(transitionElement, { display: 'none', y: '-100%' });
+        },
+      })
+        .set(transitionElement, { display: 'block', y: '0%' })
+        .to(transitionElement, {
+          y: '-100%',
+          ease: 'power4.inOut',
+          duration: 1,
+        }, 0)
+        .to(overlayElement, {
+          opacity: 0,
+          ease: 'power4.out',
+          duration: 0.5,
+          onComplete: () => {
+            gsap.set(overlayElement, { visibility: 'hidden' });
+          },
+        }, 0);
+    } else {
+      gsap.set(overlayElement, { opacity: 0, visibility: 'hidden' });
+    }
   }, []);
 
   useEffect(() => {
