@@ -14,7 +14,7 @@ export default function LayoutStructure({ children, menuItems, logo, city, socia
     const pathname = usePathname();
 
     const toggleMenu = () => {
-        if (isAnimating) return;
+        if (isAnimating && !menuOpen) return;
         setIsAnimating(true);
         setMenuOpen(prev => !prev);
     };

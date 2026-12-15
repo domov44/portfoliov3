@@ -7,10 +7,8 @@ export default function MainContent({ children }) {
         // called every scroll
     })
     return (
-        <>
-            <ReactLenis root>
-                <Main>{children}</Main>
-            </ReactLenis>
-        </>
+        <ReactLenis root>
+            <Main>{children}</Main>
+        </ReactLenis>
     );
 }

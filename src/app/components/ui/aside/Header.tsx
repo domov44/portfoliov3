@@ -64,7 +64,7 @@ function Header({ isopen, toggleMenu, isAnimating, logo, city }) {
     }, [isopen, isReady]);
 
     const handleClick = () => {
-        if (isAnimating || !isReady) return;
+        if (!isReady) return;
         toggleMenu();
     };
 
@@ -81,7 +81,7 @@ function Header({ isopen, toggleMenu, isAnimating, logo, city }) {
                         ref={buttonRef}
                         onClick={handleClick}
                         className={`${styles.asideButton} ${!isReady ? styles.buttonHidden : ''}`}
-                        disabled={!isAnimating && !isReady}
+                        disabled={!isReady}
                     >
                         <div className={styles.buttonTextWrapper}>
                             <span ref={menuTextRef} className={styles.buttonText}>
