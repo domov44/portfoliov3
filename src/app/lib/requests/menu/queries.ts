@@ -35,6 +35,26 @@ export async function getFooter() {
     return getFooterCached();
 }
 
+export async function getGeneralSettings() {
+    const data = await fetchAPI(`
+        query GET_GENERAL_SETTINGS {
+            generalSettings {
+                title
+                description
+                url
+                siteIconUrl
+            }
+        }
+    `);
+
+    return data?.generalSettings || null;
+}
+
+export async function getSiteIcon() {
+    const settings = await getGeneralSettings();
+    return settings?.siteIconUrl || null;
+}
+
 const GET_HEADER_QUERY = `
     query GET_HEADER {
         menu(id: "header-menu", idType: LOCATION) {

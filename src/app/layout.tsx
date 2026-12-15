@@ -4,23 +4,27 @@ import './styles/theme.css';
 import './styles/generique.css';
 import './fonts/fonts.css';
 import LayoutStructure from './layouts/LayoutStructure';
-import { getHeader, getFooter } from './lib/requests/menu/queries';
+import { getHeader, getFooter, getGeneralSettings } from './lib/requests/menu/queries';
 
-export const metadata = {
-  metadataBase: new URL('https://www.ronanscotet.com'),
-  title: 'Ronan Scotet - fullstack and devops developer',
-  description: 'Hey im Ronan, come to see my portfolio made with love :D. I manage web applications from A to Z, throughout the devops cycle.',
-  openGraph: {
-    title: 'Ronan Scotet - fullstack and devops developer',
-    description: 'Hey im Ronan, come to see my portfolio made with love :D. I manage web applications from A to Z, throughout the devops cycle.',
-    images: [
-      {
-        url: '/images/ronanscotet_website.png',
-        alt: 'Aperçu de Ronan Scotet Portfolio',
-      },
-    ],
-  },
-};
+export async function generateMetadata() {
+  const generalSettings = await getGeneralSettings();
+  const siteIconUrl = generalSettings?.siteIconUrl;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const description = generalSettings?.description?.replace(/&amp;/g, '&');
+
+  return {
+    ...(siteUrl && { metadataBase: new URL(siteUrl) }),
+    ...(generalSettings?.title && { title: generalSettings.title }),
+    ...(description && { description: description }),
+    icons: siteIconUrl
+      ? {
+          icon: [{ url: siteIconUrl }],
+          shortcut: [{ url: siteIconUrl }],
+          apple: [{ url: siteIconUrl }],
+        }
+      : undefined,
+  };
+}
 
 export default async function RootLayout({ children }) {
   const headerData = await getHeader();
