@@ -19,10 +19,12 @@ const InvisibleLink = ({ href, children, lineheight, onClick, transition = false
     const Component = href && !openInNewTab ? Link : href ? 'a' : 'button';
 
     const handleClick = (event) => {
+        if (onClick) {
+            onClick(event);
+        }
+
         if (href && effectiveTransition) {
             handleTransition(href, event);
-        } else if (onClick) {
-            onClick(event);
         }
     };
 
