@@ -46,25 +46,6 @@ body.no-scroll {
     box-sizing: border-box;
 }
 
-.Toastify__toast {
-    box-shadow: none;
-}
-
-.Toastify__toast--error {
-    background: var(--error-bg);
-    color: var(--error-color);
-}
-
-.Toastify__toast--warning {
-    background: var(--warning-bg);
-    color: var(--warning-color);
-}
-
-.Toastify__toast--success {
-    background: var(--success-bg);
-    color: var(--success-color);
-}
-
 input[type=text],
 input[type=password],
 input[type=email],

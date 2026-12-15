@@ -154,11 +154,13 @@ export async function getWorkBySlug(slug) {
         role
         github_link {
           title
-           url
+          url
+          target
         }
         projectLink {
           title
           url
+          target
         }
         video {
           node {

@@ -49,6 +49,26 @@
   position: relative;
 }
 
+.imageList {
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.imageItem {
+  position: absolute;
+  opacity: 0;
+  width: 16vw;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
 @media (max-width: 768px) {
   .home_hero_content {
     grid-template-columns: repeat(2, 1fr);
