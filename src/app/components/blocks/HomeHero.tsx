@@ -174,10 +174,10 @@ const HomeHero = ({ images, centerText, rightUrl, heading, leftUrl }) => {
                     </div>
                     <ul className={styles.home_hero_link}>
                         <li className={styles.home_hero_link_item}>
-                            <TextLink href={leftUrl.url} target={leftUrl.url.startsWith('https://') ? '_blank' : undefined}>{leftUrl.title}</TextLink>
+                            <TextLink href={leftUrl.url} target={leftUrl.target || undefined}>{leftUrl.title}</TextLink>
                         </li>
                         <li className={styles.home_hero_link_item}>
-                            <TextLink href={rightUrl.url} target={rightUrl.url.startsWith('https://') ? '_blank' : undefined}>{rightUrl.title}</TextLink>
+                            <TextLink href={rightUrl.url} target={rightUrl.target || undefined}>{rightUrl.title}</TextLink>
                         </li>
                     </ul>
                 </div>

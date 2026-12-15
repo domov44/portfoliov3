@@ -37,12 +37,13 @@ const Button = ({ children, onClick, className, width, href, transition = false,
     setCircle(prev => ({ ...prev, size: 0 }));
   }, []);
 
-  const Component = href ? Link : 'button';
+  const openInNewTab = target === '_blank';
+  const Component = href && !openInNewTab ? Link : href ? 'a' : 'button';
 
   return (
     <Component
-      href={href}
-      {...(href && { target })}
+      {...(href && { href, target })}
+      {...(target === '_blank' && { rel: 'noopener noreferrer' })}
       className={`${styles.button} ${styles[variant]} ${width === "fit-content" ? styles.fitContent : width === "full-width" ? styles.fullWidth : ""} ${className}`}
       onMouseDown={transition ? (event) => event.preventDefault() : undefined}
       onClick={href && transition ? (event) => handleTransition(href, event) : onClick}

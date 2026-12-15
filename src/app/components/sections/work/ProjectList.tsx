@@ -1,11 +1,11 @@
 "use client";
-import styles from './ProjectsList.module.css';
+import styles from './ProjectList.module.css';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import InvisibleLink from '../../ui/button/InvisibleLink';
 
-function ProjectsList({ worksElements }) {
+function ProjectList({ worksElements }) {
     const sectionRef = useRef(null);
     const projectRowRef = useRef(null);
     const projectRefs = useRef([]);
@@ -159,4 +159,4 @@ function ProjectsList({ worksElements }) {
     );
 }
 
-export default ProjectsList;
+export default ProjectList;

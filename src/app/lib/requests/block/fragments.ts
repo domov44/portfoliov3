@@ -11,6 +11,7 @@ export const BLOCK_SECTION_IMAGE_TEXT_PARALLAX = `
           button {
             title
             url
+            target
           }
           heading
           image {
@@ -22,6 +23,7 @@ export const BLOCK_SECTION_IMAGE_TEXT_PARALLAX = `
           link {
             title
             url
+            target
           }
           text
         }
@@ -42,6 +44,7 @@ export const BLOCK_SECTION_TEXT_QUADRUPLE_IMAGE = `
             link {
               title
               url
+              target
             }
           }
           bottomRightImage {
@@ -54,6 +57,7 @@ export const BLOCK_SECTION_TEXT_QUADRUPLE_IMAGE = `
             link {
               title
               url
+              target
             }
           }
           bottomLeftImage {
@@ -66,6 +70,7 @@ export const BLOCK_SECTION_TEXT_QUADRUPLE_IMAGE = `
             link {
               title
               url
+              target
             }
           }
           topLeftImage {
@@ -78,6 +83,7 @@ export const BLOCK_SECTION_TEXT_QUADRUPLE_IMAGE = `
             link {
               title
               url
+              target
             }
           }
         }
@@ -94,6 +100,7 @@ export const BLOCK_SECTION_TEXT_TEXT = `
             button {
               title
               url
+              target
             }
           }
         }
@@ -137,10 +144,12 @@ export const BLOCK_SECTION_CLASSIC_HERO = `
           leftUrl {
             title
             url
+            target
           }
           rightUrl {
             title
             url
+            target
           }
         }
 `;
@@ -157,6 +166,7 @@ export const BLOCK_SECTION_IMAGE_TEXT = `
           button {
             title
             url
+            target
           }
           image {
             node {
@@ -167,6 +177,7 @@ export const BLOCK_SECTION_IMAGE_TEXT = `
           link {
             title
             url
+            target
     }
   }
 `;
@@ -178,6 +189,7 @@ export const BLOCK_SECTION_WORKS_HIGHLIGHT = `
           button{
           title
             url
+            target
           }
           works {
             nodes {
@@ -225,6 +237,7 @@ export const BLOCK_SECTION_GALLERIES_HIGHLIGHT = `
           link {
             title
             url
+            target
           }
           text
   }
@@ -308,10 +321,12 @@ export const BLOCK_WORKS_THUMBNAIL_TRACK_MOUSE = `
     rightUrl {
      url
      title
+     target
     }
      leftUrl {
      url
      title
+     target
     }
     postType(first: 15)  {
       nodes {

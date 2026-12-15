@@ -136,7 +136,7 @@ const ImageText = ({ content }) => {
                 <InvisibleLink
                   lineheight={"0"}
                   href={content.link.url}
-                  target={"_blank"}
+                  target={content.link.target || undefined}
                 />
               )}
             </figure>
@@ -149,8 +149,8 @@ const ImageText = ({ content }) => {
               className={"step-1"}
               variant={"primary"}
               href={content.button.url}
-              target={content.button.url.startsWith('https://') ? '_blank' : undefined}
-              transition={!content.button.url.startsWith('https://')}
+              target={content.button.target || undefined}
+              transition={content.button.target !== '_blank' && !content.button.url.startsWith('http')}
             >
               {content.button.title}
             </Button>

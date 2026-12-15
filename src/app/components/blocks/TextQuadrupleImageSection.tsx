@@ -6,10 +6,10 @@ import Title from '../ui/textual/Title';
 import Stack from '../ui/wrapper/Stack';
 import Section from '../ui/wrapper/Section';
 import Text from '../ui/textual/Text';
-import styles from './SectionTextQuadrupleImage.module.css';
+import styles from './TextQuadrupleImageSection.module.css';
 import InvisibleLink from '../ui/button/InvisibleLink';
 
-const SectionTextQuadrupleImage = ({ heading, text, bento }) => {
+const TextQuadrupleImageSection = ({ heading, text, bento }) => {
     const sectionRef = useRef(null);
     const bentoRefs = useRef([]);
 
@@ -115,7 +115,7 @@ const SectionTextQuadrupleImage = ({ heading, text, bento }) => {
                                     <Text>{item.link.title}</Text>
                                 </Stack>
                                 {item.link && (
-                                    <InvisibleLink lineheight={"0"} href={item.link.url} target={"_blank"}>{item.link.title}</InvisibleLink>
+                                    <InvisibleLink lineheight={"0"} href={item.link.url} target={item.link.target || undefined}>{item.link.title}</InvisibleLink>
                                 )}
                             </div>
                         </li>
@@ -126,4 +126,4 @@ const SectionTextQuadrupleImage = ({ heading, text, bento }) => {
     );
 };
 
-export default SectionTextQuadrupleImage;
+export default TextQuadrupleImageSection;

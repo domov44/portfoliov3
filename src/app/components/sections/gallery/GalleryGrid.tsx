@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { gsap } from 'gsap';
-import styles from './GalleriesGrid.module.css';
+import styles from './GalleryGrid.module.css';
 
-const GalleriesGrid = ({ galleriesElements }) => {
+const GalleryGrid = ({ galleriesElements }) => {
     const [hoveredGallery, setHoveredGallery] = useState(null);
     const [isInitialized, setIsInitialized] = useState(false);
     const ulRef = useRef(null);
@@ -259,4 +259,4 @@ const GalleriesGrid = ({ galleriesElements }) => {
     );
 };
 
-export default GalleriesGrid;
+export default GalleryGrid;

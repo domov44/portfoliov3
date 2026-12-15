@@ -1,6 +1,6 @@
 import { getPage } from './lib/requests/web_page';
 import MainContent from './layouts/MainContent';
-import ComponentAdapter from './components/adapter/componentAdapter';
+import ComponentAdapter from './components/adapter/ComponentAdapter';
 
 export async function generateMetadata({ searchParams }) {
   const data = await getPage('home', searchParams);
@@ -45,4 +45,4 @@ export default async function Page({ searchParams }) {
   );
 }
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;

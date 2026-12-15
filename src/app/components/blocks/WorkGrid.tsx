@@ -33,7 +33,7 @@ const WorkGrid = ({ videos, heading, button }) => {
           ))}
         </div>
         <div className={styles.button_wrapper}>
-          <Button transition className="step-1" href={button.url}>{button.title}</Button>
+          <Button transition={button.target !== '_blank' && !button.url?.startsWith('http')} className="step-1" href={button.url} target={button.target || undefined}>{button.title}</Button>
         </div>
       </Container>
     </Section>

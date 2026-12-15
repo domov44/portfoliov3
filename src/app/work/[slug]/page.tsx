@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation';
 import { getWorkBySlug } from '../../lib/requests/work';
 import MainContent from "../../layouts/MainContent";
-import SingleHero from "../../components/pageElements/work/single/SingleHero"
-import SingleVideoSection from "../../components/pageElements/work/single/SingleVideoSection"
+import SingleHero from "../../components/sections/work/single/SingleHero"
+import SingleVideoSection from "../../components/sections/work/single/SingleVideoSection"
 import MatterShapes from '../../components/blocks/MatterShapes';
-import SingleMainSection from "../../components/pageElements/work/single/SingleMainSection"
-import SingleDoubleSection from "../../components/pageElements/work/single/SingleDoubleSection"
-import SingleDescription from "../../components/pageElements/work/single/SingleDescription"
+import SingleMainSection from "../../components/sections/work/single/SingleMainSection"
+import SingleDoubleSection from "../../components/sections/work/single/SingleDoubleSection"
+import SingleDescription from "../../components/sections/work/single/SingleDescription"
 
 async function getWorkCached(slug) {
   try {
@@ -90,7 +90,9 @@ async function Page({ params }) {
         category={work.workCategories.nodes[0].name}
         title={work.title}
         href={work.works.projectLink.url}
+        hrefTarget={work.works.projectLink.target}
         github={work.works.github_link && work.works.github_link.url}
+        githubTarget={work.works.github_link?.target}
         context={work.works.context}
         role={work.works.role}
         date={work.works.date}
@@ -135,6 +137,6 @@ async function Page({ params }) {
   );
 }
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default Page;

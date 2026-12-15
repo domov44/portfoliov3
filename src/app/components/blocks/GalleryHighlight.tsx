@@ -4,9 +4,9 @@ import Title from '../ui/textual/Title';
 import Stack from '../ui/wrapper/Stack';
 import Section from '../ui/wrapper/Section';
 import TextLink from '../ui/textual/TextLink';
-import styles from './GalleriesHighlight.module.css';
+import styles from './GalleryHighlight.module.css';
 
-const GalleriesHighlight = ({ gallery, background, link, heading, text }) => {
+const GalleryHighlight = ({ gallery, background, link, heading, text }) => {
     const imageRefs = useRef([]);
     const sectionRef = useRef(null);
     const imageBgRef = useRef(null);
@@ -97,7 +97,7 @@ const GalleriesHighlight = ({ gallery, background, link, heading, text }) => {
                             </ul>
                         </Stack>
                         <Stack width="33.3%" justify="end">
-                            <TextLink href={link.url || '#'}>{link.title}</TextLink>
+                            <TextLink href={link.url || '#'} target={link.target || undefined}>{link.title}</TextLink>
                         </Stack>
                     </Stack>
                     <figure className={styles.image_section}>
@@ -109,4 +109,4 @@ const GalleriesHighlight = ({ gallery, background, link, heading, text }) => {
     );
 };
 
-export default GalleriesHighlight;
+export default GalleryHighlight;

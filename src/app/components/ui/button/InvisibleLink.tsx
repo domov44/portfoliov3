@@ -13,7 +13,8 @@ type InvisibleLinkProps = React.PropsWithChildren<{
 
 const InvisibleLink = ({ href, children, lineheight, onClick, transition = false, target }: InvisibleLinkProps) => {
     const handleTransition = useInstantUrlTransition();
-    const Component = href ? Link : 'button';
+    const openInNewTab = target === '_blank';
+    const Component = href && !openInNewTab ? Link : href ? 'a' : 'button';
 
     const handleClick = (event) => {
         if (href && transition) {
@@ -26,6 +27,7 @@ const InvisibleLink = ({ href, children, lineheight, onClick, transition = false
     return (
         <Component
             {...(href && { href, target })}
+            {...(target === '_blank' && { rel: 'noopener noreferrer' })}
             onClick={handleClick}
             className={styles.linkButton}
             style={{ lineHeight: lineheight || 'normal' }}

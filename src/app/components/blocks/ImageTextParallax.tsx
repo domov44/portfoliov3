@@ -118,8 +118,8 @@ const ImageTextParallax = ({ backgroundImage, heading, button, image, link, text
                                     className={"step-1"}
                                     variant={"primary"}
                                     href={button.url}
-                                    target={button.url.startsWith('https://') ? '_blank' : undefined}
-                                    transition={!button.url.startsWith('https://')}
+                                    target={button.target || undefined}
+                                    transition={button.target !== '_blank' && !button.url.startsWith('http')}
                                 >
                                     {button.title}
                                 </Button>
@@ -133,7 +133,7 @@ const ImageTextParallax = ({ backgroundImage, heading, button, image, link, text
                                         <Text>{link.title}</Text>
                                     </Stack>
                                     {link && (
-                                        <InvisibleLink lineheight={"0"} href={link.url} target={"_blank"}>{link.title}</InvisibleLink>
+                                        <InvisibleLink lineheight={"0"} href={link.url} target={link.target || undefined}>{link.title}</InvisibleLink>
                                     )}
                                 </figure>
                             </div>

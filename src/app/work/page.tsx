@@ -1,5 +1,5 @@
 import MainContent from "../layouts/MainContent";
-import ProjectsList from '../components/pageElements/work/ProjectsList';
+import ProjectList from '../components/sections/work/ProjectList';
 import { getAllWorks } from '../lib/requests/work';
 
 export async function generateMetadata() {
@@ -51,9 +51,9 @@ export default async function Page() {
 
   return (
     <MainContent>
-      <ProjectsList worksElements={worksElements} />
+      <ProjectList worksElements={worksElements} />
     </MainContent>
   );
 }
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;

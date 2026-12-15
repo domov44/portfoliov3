@@ -7,7 +7,7 @@ import Footer from '../components/ui/aside/Footer';
 
 const noFooterPaths = ['/gallery', '/work'];
 
-export default function LayoutStructure({ children, menuItems, logo, city }) {
+export default function LayoutStructure({ children, menuItems, logo, city, socialLinks, footerLink }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [isAnimating, setIsAnimating] = useState(false);
     const pathname = usePathname();
@@ -23,10 +23,17 @@ export default function LayoutStructure({ children, menuItems, logo, city }) {
     return (
         <>
             <Header toggleMenu={toggleMenu} isopen={menuOpen ? 'open' : 'close'} isAnimating={isAnimating} logo={logo} city={city}/>
-            <MegaMenu menuItems={menuItems} toggleMenu={toggleMenu} isopen={menuOpen ? 'open' : 'close'} isAnimating={isAnimating} setIsAnimating={setIsAnimating} />
+            <MegaMenu
+                menuItems={menuItems}
+                socialLinks={socialLinks}
+                toggleMenu={toggleMenu}
+                isopen={menuOpen ? 'open' : 'close'}
+                isAnimating={isAnimating}
+                setIsAnimating={setIsAnimating}
+            />
             {children}
             {!noFooterPage && (
-                <Footer />
+                <Footer footerLink={footerLink} />
             )}
         </>
     );

@@ -3,10 +3,10 @@ import ImageText from "../blocks/ImageText";
 import ImageTextParallax from "../blocks/ImageTextParallax";
 import WorkGrid from "../blocks/WorkGrid";
 import MatterShapes from '../blocks/MatterShapes'
-import GalleriesHighlight from "../blocks/GalleriesHighlight";
+import GalleryHighlight from "../blocks/GalleryHighlight";
 import AboutMeHero from "../blocks/AboutMeHero";
-import TextTextSection from "../blocks/TextTextSection";
-import SectionTextQuadrupleImage from "../blocks/SectionTextQuadrupleImage";
+import DualTextSection from "../blocks/DualTextSection";
+import TextQuadrupleImageSection from "../blocks/TextQuadrupleImageSection";
 
 export default function ComponentAdapter({ data, typename }) {
     switch (typename) {
@@ -31,7 +31,7 @@ export default function ComponentAdapter({ data, typename }) {
             );
         case 'BlocksContentGalleryHighlightLayout':
             return (
-                <GalleriesHighlight
+                <GalleryHighlight
                     heading={data.heading}
                     background={data.backgroundImage?.node ? [{
                         alt: data.backgroundImage.node.altText || '',
@@ -44,7 +44,7 @@ export default function ComponentAdapter({ data, typename }) {
                             sourceUrl: gallery.galleries.image.node?.sourceUrl || ''
                         }] : []
                     })) || []}
-                    link={{ title: data.link?.title || '', url: data.link?.url || '' }}
+                    link={{ title: data.link?.title || '', url: data.link?.url || '', target: data.link?.target || undefined }}
                     text={data.text}
                 />
             );
@@ -78,7 +78,7 @@ export default function ComponentAdapter({ data, typename }) {
         case 'BlocksContentWorkHighlightLayout':
             return (
                 <WorkGrid
-                    button={{ title: data.button.title, url: data.button.url }}
+                    button={{ title: data.button.title, url: data.button.url, target: data.button.target || undefined }}
                     heading={data.heading}
                     videos={
                         data.works?.nodes?.map(work => ({
@@ -113,14 +113,14 @@ export default function ComponentAdapter({ data, typename }) {
             );
         case 'BlocksContentSectionTextTextLayout':
             return (
-                <TextTextSection
+                <DualTextSection
                     left={data.left}
                     right={data.right}
                 />
             );
         case 'BlocksContentSectionHeadingQuadrupleImageLayout':
             return (
-                <SectionTextQuadrupleImage
+                <TextQuadrupleImageSection
                     heading={data.heading}
                     text={data.text}
                     bento={Object.values({
@@ -131,7 +131,5 @@ export default function ComponentAdapter({ data, typename }) {
                     })}
                 />
             );
-        default:
-            return null;
     }
 }

@@ -14,17 +14,20 @@ type TextLinkProps = React.PropsWithChildren<{
 
 const TextLink = ({ href, children, className, target, transition = false, delay = 5000 }: TextLinkProps) => {
     const handleTransition = useInstantUrlTransition(delay);
+    const openInNewTab = target === '_blank';
+    const Component = openInNewTab ? 'a' : Link;
 
     return (
-        <Link
+        <Component
             href={href}
             {...(href && { target })}
+            {...(target === '_blank' && { rel: 'noopener noreferrer' })}
             className={`${styles.text_link} ${className}`}
             onClick={transition ? (event) => handleTransition(href, event) : undefined}
             onMouseDown={transition ? (event) => event.preventDefault() : undefined}
         >
             {children}
-        </Link>
+        </Component>
     );
 };
 

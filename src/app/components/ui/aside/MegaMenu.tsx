@@ -6,7 +6,7 @@ import Stack from "../wrapper/Stack";
 import MegaMenuItem from "./MegaMenuItem";
 import styles from "./MegaMenu.module.css";
 
-function MegaMenu({ isopen, toggleMenu, isAnimating, setIsAnimating, menuItems }) {
+function MegaMenu({ isopen, toggleMenu, isAnimating, setIsAnimating, menuItems, socialLinks = [] }) {
   const asideRef = useRef(null);
   const overlayRef = useRef(null);
   const [menuVisible, setMenuVisible] = useState(false);
@@ -91,27 +91,13 @@ function MegaMenu({ isopen, toggleMenu, isAnimating, setIsAnimating, menuItems }
           </div>
 
           <nav className={styles.menu_social}>
-            <div className={styles.menu_social_item}>
-              <TextLink href="https://github.com/domov44" className="step-2">
-                github
-              </TextLink>
-            </div>
-            <div className={styles.menu_social_item}>
-              <TextLink
-                href="https://www.linkedin.com/in/ronan-scotet-concepteur-web/"
-                className="step-2"
-              >
-                linkedin
-              </TextLink>
-            </div>
-            <div className={styles.menu_social_item}>
-              <TextLink
-                href="https://www.instagram.com/rscotet/profilecard/?igsh=MWtieXhsNGlkdTl4eA=="
-                className="step-2"
-              >
-                instagram
-              </TextLink>
-            </div>
+            {socialLinks.map((link, index) => (
+              <div className={styles.menu_social_item} key={`${link.title}-${link.url}-${index}`}>
+                <TextLink href={link.url} className="step-2" target={link.target || undefined}>
+                  {link.title}
+                </TextLink>
+              </div>
+            ))}
           </nav>
         </div>
       </aside>

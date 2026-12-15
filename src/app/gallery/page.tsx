@@ -1,4 +1,4 @@
-import GalleriesGrid from '../components/pageElements/gallery/GalleriesGrid';
+import GalleryGrid from '../components/sections/gallery/GalleryGrid';
 import { getAllGalleries } from '../lib/requests/gallery';
 import MainContent from "../layouts/MainContent";
 
@@ -68,9 +68,9 @@ export default async function Page() {
 
   return (
     <MainContent>
-      <GalleriesGrid galleriesElements={galleriesElements} />
+      <GalleryGrid galleriesElements={galleriesElements} />
     </MainContent>
   );
 }
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;

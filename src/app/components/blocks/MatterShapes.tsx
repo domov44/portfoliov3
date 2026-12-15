@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as Matter from 'matter-js';
 import Title from '../ui/textual/Title';
-import styles from './Mattershapes.module.css';
+import styles from './MatterShapes.module.css';
 
 const MatterShapes = ({ images, heading, layers }) => {
   const sceneRef = useRef(null);

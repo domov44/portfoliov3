@@ -8,7 +8,7 @@ import Stack from '../../../ui/wrapper/Stack';
 import { PiGithubLogoFill } from 'react-icons/pi';
 import styles from './SingleHero.module.css'
 
-function SingleHero({ title, href, github, role, context, date, category }) {
+function SingleHero({ title, href, hrefTarget, github, githubTarget, role, context, date, category }) {
 
     return (
         <Section className="justify_end h95vh">
@@ -23,12 +23,12 @@ function SingleHero({ title, href, github, role, context, date, category }) {
                     {(href && href !== '' || github && github !== '') && (
                         <div className={styles.button_wrapper}>
                             {(href && href !== '') && (
-                                <Button variant="primary" href={href} target="_blank">
+                                <Button variant="primary" href={href} target={hrefTarget || undefined}>
                                     view the project
                                 </Button>
                             )}
                             {(github && github !== '') && (
-                                <Button variant="secondary" href={github} target="_blank">
+                                <Button variant="secondary" href={github} target={githubTarget || undefined}>
                                     <PiGithubLogoFill /> look at the github
                                 </Button>
                             )}
