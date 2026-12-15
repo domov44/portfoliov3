@@ -26,3 +26,4 @@ jobs:
         env:
           NAME: ${{ secrets.NAME }}
           SURNAME: ${{ secrets.SURNAME }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
