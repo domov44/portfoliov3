@@ -1,4 +1,3 @@
-
 import { fetchAPI } from "../fetchAPI";
 import { BLOCK_FEATURES_LISTS, BLOCK_RELATION_LISTS, BLOCK_SECTION_ACCORDION, BLOCK_SECTION_CLASSIC_HERO, BLOCK_SECTION_GALLERIES_HIGHLIGHT, BLOCK_SECTION_IMAGE_TEXT, BLOCK_SECTION_IMAGE_TEXT_PARALLAX, BLOCK_SECTION_SKILLS_COLISION, BLOCK_SECTION_TEXT, BLOCK_SECTION_TEXT_QUADRUPLE_IMAGE, BLOCK_SECTION_TEXT_TEXT, BLOCK_SECTION_WORKS_HIGHLIGHT, BLOCK_WORKS_THUMBNAIL_TRACK_MOUSE } from "./block/fragments";
 
@@ -36,7 +35,7 @@ export async function getPreviewPage(id, idType = "DATABASE_ID") {
 }
 
 
-export async function getPage(slug, preview, previewData) {
+export async function getPage(slug: string, preview = false, previewData?: { page?: any }) {
   const pagePreview = preview && previewData?.page;
 
   const isId = Number.isInteger(Number(slug));
