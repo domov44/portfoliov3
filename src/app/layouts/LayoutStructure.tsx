@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import MegaMenu from '../components/ui/aside/MegaMenu';
 import Header from '../components/ui/aside/Header';
 import Footer from '../components/ui/aside/Footer';
+import TransitionProvider from '../components/ui/transition/TransitionProvider';
 
 const noFooterPaths = ['/gallery', '/work'];
 
@@ -21,7 +22,7 @@ export default function LayoutStructure({ children, menuItems, logo, city, socia
     const noFooterPage = useMemo(() => noFooterPaths.includes(pathname), [pathname]);
 
     return (
-        <>
+        <TransitionProvider>
             <Header toggleMenu={toggleMenu} isopen={menuOpen ? 'open' : 'close'} isAnimating={isAnimating} logo={logo} city={city}/>
             <MegaMenu
                 menuItems={menuItems}
@@ -35,6 +36,6 @@ export default function LayoutStructure({ children, menuItems, logo, city, socia
             {!noFooterPage && (
                 <Footer footerLink={footerLink} />
             )}
-        </>
+        </TransitionProvider>
     );
 }
