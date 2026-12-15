@@ -17,14 +17,17 @@ const TextLink = ({ href, children, className, target, transition = false, delay
     const openInNewTab = target === '_blank';
     const Component = openInNewTab ? 'a' : Link;
 
+    const isInternalLink = href?.startsWith('/') && target !== '_blank';
+    const effectiveTransition = transition || isInternalLink;
+
     return (
         <Component
             href={href}
             {...(href && { target })}
             {...(target === '_blank' && { rel: 'noopener noreferrer' })}
             className={`${styles.text_link} ${className}`}
-            onClick={transition ? (event) => handleTransition(href, event) : undefined}
-            onMouseDown={transition ? (event) => event.preventDefault() : undefined}
+            onClick={effectiveTransition ? (event) => handleTransition(href, event) : undefined}
+            onMouseDown={effectiveTransition ? (event) => event.preventDefault() : undefined}
         >
             {children}
         </Component>

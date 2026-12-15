@@ -9,70 +9,68 @@ function Header({ isopen, toggleMenu, isAnimating, logo, city }) {
     const buttonRef = useRef(null);
     const menuTextRef = useRef(null);
     const closeTextRef = useRef(null);
-    const timelineRef = useRef(null);
     const [isReady, setIsReady] = useState(false);
 
     useEffect(() => {
         const menuSpan = menuTextRef.current;
         const closeSpan = closeTextRef.current;
 
-        gsap.set([menuSpan, closeSpan], {
-            visibility: 'hidden',
-            yPercent: 200
-        });
-
-        gsap.set(menuSpan, {
-            yPercent: isopen === 'open' ? -200 : 0,
-            visibility: 'visible'
-        });
-        gsap.set(closeSpan, {
-            yPercent: isopen === 'open' ? 0 : 200,
-            visibility: 'visible'
-        });
-
-        timelineRef.current = gsap.timeline({ paused: true })
-            .to(menuSpan, {
-                duration: 0.8,
-                yPercent: -100,
-                ease: 'power2.inOut',
-            })
-            .to(closeSpan, {
-                duration: 0.8,
-                yPercent: 0,
-                ease: 'power2.inOut',
-            }, 0);
-
-        if (isopen === 'open') {
-            timelineRef.current.progress(1);
-        }
-
+        gsap.killTweensOf([menuSpan, closeSpan]);
+        gsap.set(menuSpan, { yPercent: 0, visibility: 'visible' });
+        gsap.set(closeSpan, { yPercent: 200, visibility: 'visible' });
         setIsReady(true);
 
         return () => {
-            timelineRef.current.kill();
+            gsap.killTweensOf([menuSpan, closeSpan]);
         };
     }, []);
 
     useEffect(() => {
         if (!isReady) return;
 
+        gsap.killTweensOf([menuTextRef.current, closeTextRef.current]);
+
         if (isopen === 'open') {
-            timelineRef.current.play();
+            gsap.to(menuTextRef.current, {
+                yPercent: -200,
+                duration: 0.8,
+                ease: 'power2.inOut',
+            });
+            gsap.to(closeTextRef.current, {
+                yPercent: 0,
+                duration: 0.8,
+                ease: 'power2.inOut',
+            });
         } else {
-            timelineRef.current.reverse();
+            gsap.to(menuTextRef.current, {
+                yPercent: 0,
+                duration: 0.8,
+                ease: 'power2.inOut',
+            });
+            gsap.to(closeTextRef.current, {
+                yPercent: 200,
+                duration: 0.8,
+                ease: 'power2.inOut',
+            });
         }
     }, [isopen, isReady]);
 
     const handleClick = () => {
-        if (isAnimating || !isReady) return;
+        if (!isReady) return;
         toggleMenu();
+    };
+
+    const handleLogoClick = () => {
+        if (isopen === 'open') {
+            toggleMenu();
+        }
     };
 
     return (
         <header className={styles.header}>
             <div className={styles.header_wrapper}>
                 <div className={styles.header_logo}>
-                    <InvisibleLink href={"/"} lineheight={"0"} transition>
+                    <InvisibleLink href={"/"} lineheight={"0"} transition onClick={handleLogoClick}>
                         <img src={logo.sourceUrl} alt={logo.altText} width="80"></img>
                     </InvisibleLink>
                 </div>
@@ -81,7 +79,7 @@ function Header({ isopen, toggleMenu, isAnimating, logo, city }) {
                         ref={buttonRef}
                         onClick={handleClick}
                         className={`${styles.asideButton} ${!isReady ? styles.buttonHidden : ''}`}
-                        disabled={!isAnimating && !isReady}
+                        disabled={!isReady}
                     >
                         <div className={styles.buttonTextWrapper}>
                             <span ref={menuTextRef} className={styles.buttonText}>
