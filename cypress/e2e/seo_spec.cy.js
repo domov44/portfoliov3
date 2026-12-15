@@ -9,16 +9,32 @@ describe('SEO', () => {
       throw new Error('Missing Vercel bypass secret');
     }
 
-    cy.visit('/', {
-      headers: {
-        'x-vercel-protection-bypass': bypass,
-        'x-vercel-set-bypass-cookie': 'true',
-      },
+    const headers = {
+      'x-vercel-protection-bypass': bypass,
+      'x-vercel-set-bypass-cookie': 'true',
+    };
+
+    cy.request({
+      url: '/',
+      headers,
+      followRedirect: false,
+      failOnStatusCode: false,
+    }).then((response) => {
+      const location = response.headers.location || '';
+
+      if (location.includes('vercel.com') || location.includes('/sso-api')) {
+        throw new Error('Vercel bypass secret is invalid or does not match the develop deployment');
+      }
+
+      if (response.status >= 400) {
+        throw new Error(`Develop deployment returned HTTP ${response.status}`);
+      }
     });
+
+    cy.visit('/', { headers });
   });
 
   it('should show my name', () => {
-    cy.wait(2000);
     cy.get('h1[data-cy=name-surname]').should('be.visible');
   });
 
