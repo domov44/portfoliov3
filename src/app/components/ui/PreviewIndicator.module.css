@@ -1,0 +1,39 @@
+.indicator {
+  position: fixed;
+  z-index: 20;
+  left: 24px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--main-color);
+  border-radius: 999px;
+  background: var(--secondary-bg-color);
+  color: var(--color-title);
+  box-shadow: 0 8px 24px var(--bg-color);
+  font-family: var(--text-font);
+  font-size: 13px;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--main-color);
+}
+
+@media (max-width: 600px) {
+  .indicator {
+    left: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
