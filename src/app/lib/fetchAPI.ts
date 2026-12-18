@@ -7,11 +7,22 @@ export async function fetchAPI(
         variables,
         revalidate = WORDPRESS_REVALIDATE_SECONDS,
         tags = [],
+        authorization,
+        preview = false,
     }: Record<string, any> = {}
 ) {
-    const headers = { "Content-Type": "application/json" };
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
 
-    if (process.env.WORDPRESS_AUTH_REFRESH_TOKEN) {
+    if (authorization) {
+        headers.Authorization = `Bearer ${authorization}`;
+    } else if (preview) {
+        const username = process.env.WORDPRESS_PREVIEW_USERNAME;
+        const appPassword = process.env.WORDPRESS_PREVIEW_APP_PASSWORD;
+        if (!username || !appPassword) {
+            throw new Error("WordPress preview credentials are not configured");
+        }
+        headers.Authorization = `Basic ${Buffer.from(`${username}:${appPassword.replace(/\s/g, "")}`).toString("base64")}`;
+    } else if (process.env.WORDPRESS_AUTH_REFRESH_TOKEN) {
         headers["Authorization"] =
             `Bearer ${process.env.WORDPRESS_AUTH_REFRESH_TOKEN}`;
     }
@@ -20,7 +31,9 @@ export async function fetchAPI(
     const res = await fetch(API_URL, {
         headers,
         method: "POST",
-        next: { revalidate, tags },
+        ...(authorization || preview
+            ? { cache: "no-store" as const }
+            : { next: { revalidate, tags } }),
         body: JSON.stringify({
             query,
             variables,
