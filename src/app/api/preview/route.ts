@@ -1,10 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { cookies, draftMode } from "next/headers";
 import { NextResponse } from "next/server";
-import { previewCookies } from "../../lib/preview";
+import { createPreviewSession, previewCookies } from "../../lib/preview";
 
 const MAX_TICKET_AGE_SECONDS = 60;
-const PREVIEW_SESSION_SECONDS = 300;
 
 function verifyTicket(ticket: string) {
   const secret = process.env.PREVIEW_SHARED_SECRET;
@@ -40,7 +38,12 @@ function verifyTicket(ticket: string) {
       return null;
     }
 
-    return payload as { id: string | number; type: "page" | "work"; slug: string };
+    return payload as {
+      id: string | number;
+      type: "page" | "work";
+      slug: string;
+      sub: number;
+    };
   } catch {
     return null;
   }
@@ -80,25 +83,22 @@ export async function POST(request: Request) {
   }
 
   const targetId = String(payload.id);
-  const target = `${payload.type}:${targetId}`;
-  const destination = payload.type === "work"
-    ? `/work/${targetId}`
-    : payload.slug === "home"
-      ? "/"
-      : `/${targetId}`;
+  const session = createPreviewSession({
+    id: targetId,
+    type: payload.type,
+    slug: payload.slug,
+    sub: Number(payload.sub),
+  });
+  const destination = `/preview/${payload.type}/${targetId}`;
+  const response = NextResponse.redirect(new URL(destination, request.url), { status: 303 });
 
-  const cookieStore = await cookies();
-  const cookieOptions = {
+  response.cookies.set(previewCookies.session, session, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax" as const,
-    maxAge: PREVIEW_SESSION_SECONDS,
-    path: "/",
-  };
+    maxAge: previewCookies.maxAge,
+    path: "/preview",
+  });
 
-  cookieStore.set(previewCookies.target, target, cookieOptions);
-  const draft = await draftMode();
-  draft.enable();
-
-  return NextResponse.redirect(new URL(destination, request.url), { status: 303 });
+  return response;
 }
