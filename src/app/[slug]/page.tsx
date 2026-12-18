@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import ComponentAdapter from '../components/adapter/ComponentAdapter';
 import MainContent from '../layouts/MainContent';
 import { getAllPagesWithSlug, getPage } from '../lib/requests/web_page';
+import { getPreviewContext } from '../lib/preview';
 
 const RESERVED_SLUGS = new Set(['home', 'gallery', 'work']);
 
@@ -16,7 +17,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params, searchParams }) {
   const { slug } = await params;
-  const data = await getPage(slug, searchParams);
+  const preview = await getPreviewContext();
+  const isPreview = preview?.targetType === 'page' && preview.targetId === slug;
+  const data = await getPage(slug, isPreview);
   const page = data?.page;
 
   if (!page) return {};
@@ -45,7 +48,9 @@ export default async function DynamicPage({ params, searchParams }) {
 
   if (RESERVED_SLUGS.has(slug)) notFound();
 
-  const data = await getPage(slug, searchParams);
+  const preview = await getPreviewContext();
+  const isPreview = preview?.targetType === 'page' && preview.targetId === slug;
+  const data = await getPage(slug, isPreview);
   const page = data?.page;
 
   if (!page) notFound();

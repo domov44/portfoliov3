@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getWorkBySlug } from '../../lib/requests/work';
+import { getPreviewContext } from '../../lib/preview';
 import MainContent from "../../layouts/MainContent";
 import SingleHero from "../../components/sections/work/single/SingleHero"
 import SingleVideoSection from "../../components/sections/work/single/SingleVideoSection"
@@ -8,9 +9,9 @@ import SingleMainSection from "../../components/sections/work/single/SingleMainS
 import SingleDoubleSection from "../../components/sections/work/single/SingleDoubleSection"
 import SingleDescription from "../../components/sections/work/single/SingleDescription"
 
-async function getWorkCached(slug) {
+async function getWorkCached(slug, isPreview) {
   try {
-    return await getWorkBySlug(slug);
+    return await getWorkBySlug(slug, isPreview);
   } catch (error) {
     console.error('Erreur lors de la récupération du travail:', error);
     return null;
@@ -19,8 +20,10 @@ async function getWorkCached(slug) {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const preview = await getPreviewContext();
 
-  const workData = await getWorkCached(slug);
+  const isPreview = preview?.targetType === 'work' && preview.targetId === slug;
+  const workData = await getWorkCached(slug, isPreview);
   const work = workData?.work;
   if (!work) return {};
 
@@ -60,8 +63,10 @@ export async function generateMetadata({ params }) {
 
 async function Page({ params }) {
   const { slug } = await params;
+  const preview = await getPreviewContext();
 
-  const workData = await getWorkCached(slug);
+  const isPreview = preview?.targetType === 'work' && preview.targetId === slug;
+  const workData = await getWorkCached(slug, isPreview);
 
   if (!workData || workData.work === null) {
     notFound();
