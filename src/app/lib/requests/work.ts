@@ -235,7 +235,7 @@ export async function getWorkBySlug(slug, preview = false) {
         id: isId ? slug : slug,
         idType: isId ? "DATABASE_ID" : "SLUG",
       },
-      preview,
+      previewId: preview ? slug : undefined,
     }
   );
 

@@ -84,7 +84,7 @@ export async function getPage(slug: string, preview = false) {
         id: slug,
         idType: isId ? "DATABASE_ID" : "URI",
       },
-      preview,
+      previewId: preview ? slug : undefined,
     },
   );
 
