@@ -28,7 +28,6 @@ export async function fetchAPI(
         headers["X-GraphQL-Preview"] = `database_id=${previewId}`;
     }
 
-    // WPGraphQL Plugin must be enabled
     const res = await fetch(API_URL, {
         headers,
         method: "POST",
