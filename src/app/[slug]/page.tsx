@@ -1,8 +1,6 @@
 import { notFound } from 'next/navigation';
-import ComponentAdapter from '../components/adapter/ComponentAdapter';
-import MainContent from '../layouts/MainContent';
+import PageBlocks from '../components/adapter/PageBlocks';
 import { getAllPagesWithSlug, getPage } from '../lib/requests/web_page';
-import { getPreviewContext } from '../lib/preview';
 
 const RESERVED_SLUGS = new Set(['home', 'gallery', 'work']);
 
@@ -15,11 +13,9 @@ export async function generateStaticParams() {
     .map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params, searchParams }) {
+export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const preview = await getPreviewContext();
-  const isPreview = preview?.targetType === 'page' && preview.targetId === slug;
-  const data = await getPage(slug, isPreview);
+  const data = await getPage(slug);
   const page = data?.page;
 
   if (!page) return {};
@@ -43,29 +39,17 @@ export async function generateMetadata({ params, searchParams }) {
   };
 }
 
-export default async function DynamicPage({ params, searchParams }) {
+export default async function DynamicPage({ params }) {
   const { slug } = await params;
 
   if (RESERVED_SLUGS.has(slug)) notFound();
 
-  const preview = await getPreviewContext();
-  const isPreview = preview?.targetType === 'page' && preview.targetId === slug;
-  const data = await getPage(slug, isPreview);
+  const data = await getPage(slug);
   const page = data?.page;
 
   if (!page) notFound();
 
-  return (
-    <MainContent>
-      {(page?.blocks?.content || []).map((block, index) => (
-        <ComponentAdapter
-          key={`${block.__typename}-${index}`}
-          typename={block.__typename}
-          data={block}
-        />
-      ))}
-    </MainContent>
-  );
+  return <PageBlocks blocks={page?.blocks?.content || []} />;
 }
 
 export const revalidate = 60;
