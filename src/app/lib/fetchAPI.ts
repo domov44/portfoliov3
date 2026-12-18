@@ -16,12 +16,11 @@ export async function fetchAPI(
     if (authorization) {
         headers.Authorization = `Bearer ${authorization}`;
     } else if (preview) {
-        const username = process.env.WORDPRESS_PREVIEW_USERNAME;
-        const appPassword = process.env.WORDPRESS_PREVIEW_APP_PASSWORD;
-        if (!username || !appPassword) {
+        const previewJwt = process.env.WORDPRESS_AUTH_REFRESH_TOKEN;
+        if (!previewJwt) {
             throw new Error("WordPress preview credentials are not configured");
         }
-        headers.Authorization = `Basic ${Buffer.from(`${username}:${appPassword.replace(/\s/g, "")}`).toString("base64")}`;
+        headers.Authorization = `Bearer ${previewJwt}`;
     } else if (process.env.WORDPRESS_AUTH_REFRESH_TOKEN) {
         headers["Authorization"] =
             `Bearer ${process.env.WORDPRESS_AUTH_REFRESH_TOKEN}`;

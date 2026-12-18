@@ -49,8 +49,7 @@ function verifyTicket(ticket: string) {
 export async function POST(request: Request) {
   if (
     !process.env.NEXT_PUBLIC_WORDPRESS_API_URL ||
-    !process.env.WORDPRESS_PREVIEW_USERNAME ||
-    !process.env.WORDPRESS_PREVIEW_APP_PASSWORD ||
+    !process.env.WORDPRESS_AUTH_REFRESH_TOKEN ||
     !process.env.PREVIEW_SHARED_SECRET
   ) {
     return NextResponse.json({ error: "Preview server credentials are not configured" }, { status: 503 });
