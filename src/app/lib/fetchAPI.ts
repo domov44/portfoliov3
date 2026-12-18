@@ -22,16 +22,12 @@ export async function fetchAPI(
             throw new Error("WordPress preview credentials are not configured");
         }
         headers.Authorization = `Bearer ${previewJwt}`;
-    } else if (process.env.WORDPRESS_AUTH_REFRESH_TOKEN) {
-        headers["Authorization"] =
-            `Bearer ${process.env.WORDPRESS_AUTH_REFRESH_TOKEN}`;
     }
 
     if (isPreview) {
         headers["X-GraphQL-Preview"] = `database_id=${previewId}`;
     }
 
-    // WPGraphQL Plugin must be enabled
     const res = await fetch(API_URL, {
         headers,
         method: "POST",
