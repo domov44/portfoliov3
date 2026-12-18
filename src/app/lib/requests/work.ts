@@ -123,7 +123,7 @@ export async function getAllWorksWithSlug() {
 }
 
 
-export async function getWorkBySlug(slug) {
+export async function getWorkBySlug(slug, preview = false) {
   const isId = Number.isInteger(Number(slug));
 
   const data = await fetchAPI(
@@ -235,6 +235,7 @@ export async function getWorkBySlug(slug) {
         id: isId ? slug : slug,
         idType: isId ? "DATABASE_ID" : "SLUG",
       },
+      preview,
     }
   );
 

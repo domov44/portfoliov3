@@ -35,14 +35,8 @@ export async function getPreviewPage(id, idType = "DATABASE_ID") {
 }
 
 
-export async function getPage(slug: string, preview = false, previewData?: { page?: any }) {
-  const pagePreview = preview && previewData?.page;
-
-  const isId = Number.isInteger(Number(slug));
-  const isSamePage = isId
-    ? pagePreview && Number(slug) === pagePreview.id
-    : pagePreview && slug === pagePreview.slug;
-  const isDraft = isSamePage && pagePreview?.status === "draft";
+export async function getPage(slug: string, preview = false) {
+  const isId = /^\d+$/.test(slug);
 
   const data = await fetchAPI(
     `
@@ -87,13 +81,12 @@ export async function getPage(slug: string, preview = false, previewData?: { pag
       `,
     {
       variables: {
-        id: isDraft ? pagePreview.id : slug,
-        idType: isDraft ? "DATABASE_ID" : "URI",
+        id: slug,
+        idType: isId ? "DATABASE_ID" : "URI",
       },
+      preview,
     },
   );
-
-  if (isDraft) data.page.slug = pagePreview.id;
 
   return data;
 }

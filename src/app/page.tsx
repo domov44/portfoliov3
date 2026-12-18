@@ -1,9 +1,12 @@
 import { getPage } from './lib/requests/web_page';
 import MainContent from './layouts/MainContent';
 import ComponentAdapter from './components/adapter/ComponentAdapter';
+import { getPreviewContext } from './lib/preview';
 
-export async function generateMetadata({ searchParams }) {
-  const data = await getPage('home', searchParams);
+export async function generateMetadata() {
+  const preview = await getPreviewContext();
+  const previewId = preview?.targetType === 'page' ? preview.targetId : null;
+  const data = await getPage(previewId || 'home', Boolean(previewId));
   const page = data?.page;
 
   const title = page?.seo?.title || 'Ronan Scotet - fullstack and devops developer';
@@ -27,8 +30,10 @@ export async function generateMetadata({ searchParams }) {
   };
 }
 
-export default async function Page({ searchParams }) {
-  const data = await getPage('home', searchParams);
+export default async function Page() {
+  const preview = await getPreviewContext();
+  const previewId = preview?.targetType === 'page' ? preview.targetId : null;
+  const data = await getPage(previewId || 'home', Boolean(previewId));
   const page = data?.page;
   const contentPage = page?.blocks?.content || [];
 
