@@ -23,7 +23,12 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "19.0.8",
-    "cypress": "^13.15.0",
+    "baseline-browser-mapping": "^2.11.46",
+    "cypress": "^16.6.0",
     "typescript": "5.7.3"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "cypress@16.6.0": true
   }
 }
