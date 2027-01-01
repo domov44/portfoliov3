@@ -1,42 +1,62 @@
 "use client";
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRef, useState } from 'react';
 import styles from './SingleVideoSection.module.css';
 
-function SingleVideoSection({ video }) {
-    const sectionRef = useRef(null);
-    const imageBgRef = useRef(null);
+function SingleVideoSection({ video }: { video: string }) {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [isPlaying, setIsPlaying] = useState(false);
 
-    useEffect(() => {
-        gsap.registerPlugin(ScrollTrigger);
-    }, []);
+    const togglePlayback = () => {
+        const player = videoRef.current;
+        if (!player) return;
 
-    useEffect(() => {
-        if (sectionRef.current && imageBgRef.current) {
-            gsap.to(imageBgRef.current, {
-                y: '10%',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: true,
-                },
+        if (player.paused) {
+            player.play().catch((error) => {
+                console.error('Unable to play work video:', error);
             });
+        } else {
+            player.pause();
         }
-    }, []);
+    };
 
     return (
-        <section className={styles.section} ref={sectionRef}>
-            <figure className={styles.image_section}>
+        <section className={styles.section}>
+            <div
+                className={styles.player}
+                role="button"
+                tabIndex={0}
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                aria-pressed={isPlaying}
+                onClick={togglePlayback}
+                onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        togglePlayback();
+                    }
+                }}
+            >
                 <video
-                    className={styles.image_bg}
-                    ref={imageBgRef}
+                    className={styles.video}
+                    ref={videoRef}
                     src={video}
-                    autoPlay loop muted playsInline
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
                 />
-            </figure>
+                {!isPlaying && (
+                    <div className={styles.pauseOverlay} aria-hidden="true">
+                        <span className={styles.playIcon}>
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M8 5.5v13l10-6.5z" />
+                            </svg>
+                        </span>
+                    </div>
+                )}
+            </div>
         </section>
     );
 }
