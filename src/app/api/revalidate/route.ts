@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
+
+const WORDPRESS_CONTENT_TAG = 'wordpress-content';
 
 export async function POST(request: NextRequest) {
   const secret = request.headers.get('x-revalidate-secret');
-
-  console.log('WEBHOOK RECEIVED', {
-  secretPresent: !!secret,
-  timestamp: new Date().toISOString(),
-});
 
   if (
     !process.env.REVALIDATE_SECRET ||
@@ -31,7 +28,7 @@ export async function POST(request: NextRequest) {
 
     if (
       typeof slug !== 'string' ||
-      !/^[a-z0-9-]+$/.test(slug)
+      !/^[a-z0-9_-]+$/i.test(slug)
     ) {
       return NextResponse.json(
         { message: 'Invalid slug' },
@@ -40,7 +37,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (
-      !['publish', 'draft', 'private', 'pending', 'future', 'deleted'].includes(status)
+      !['publish', 'draft', 'private', 'pending', 'future', 'trash', 'deleted'].includes(status)
     ) {
       return NextResponse.json(
         { message: 'Invalid status' },
@@ -50,6 +47,7 @@ export async function POST(request: NextRequest) {
 
     if (
       typeof path !== 'string' ||
+      path.length > 1024 ||
       !/^\/(?:[a-z0-9_-]+\/?)*$/i.test(path)
     ) {
       return NextResponse.json(
@@ -58,17 +56,31 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const paths = new Set<string>();
+    const originalSlug = status === 'trash'
+      ? slug.replace(/__trashed$/, '')
+      : slug;
+    const originalPath = status === 'trash'
+      ? path.replace(/__trashed(?=\/?$)/, '')
+      : path;
 
-    paths.add('/sitemap.xml');
+    if (!originalSlug) {
+      return NextResponse.json(
+        { message: 'Invalid slug' },
+        { status: 400 }
+      );
+    }
+
+    revalidateTag(WORDPRESS_CONTENT_TAG, { expire: 0 });
+
+    const paths = new Set<string>(['/sitemap.xml', '/']);
 
     if (postType === 'work') {
       paths.add('/work');
-      paths.add(`/work/${slug}`);
+      paths.add(`/work/${originalSlug}`);
     }
 
     if (postType === 'page') {
-      paths.add(path);
+      paths.add(originalPath);
     }
 
     if (postType === 'galleries') {
@@ -79,11 +91,16 @@ export async function POST(request: NextRequest) {
       revalidatePath(route);
     }
 
+    if (postType === 'work') {
+      revalidatePath('/work/[slug]', 'page');
+    }
+
     return NextResponse.json({
       revalidated: true,
       postType,
       slug,
       status,
+      tag: WORDPRESS_CONTENT_TAG,
       paths: Array.from(paths),
     });
 
